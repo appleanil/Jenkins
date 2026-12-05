@@ -3,12 +3,12 @@ blog url: https://blog.kkdevops.com/jenkins-ci-cd-upstream-downstream-triggers-p
 
 jenkins shared libararies
 ==========================
-
-Def: A Jenkins Shared Library is a collection of reusable pipeline scripts, functions, and other code components that can be used across multiple Jenkins pipelines. This  approach helps in maintaining and updating code in a single place rather than duplicating it across multiple Jenkinsfiles.
+Def: A Jenkins Shared Library is a collection of reusable pipeline scripts, functions, and 
+other code components that can be used across multiple Jenkins pipelines. This  approach helps in maintaining and updating code in a single place
+rather than duplicating it across multiple Jenkinsfiles.
 
 Components of Shared Libraries
 ------------------------------
-
 Library Structure:
 
 vars/: Contains Groovy scripts that define global variables or functions. These can be accessed directly in the Jenkinsfile.
@@ -33,7 +33,6 @@ my-shared-library/
 
 vars/myUtils.groovy:
 --------------------
-
 def call(String name) {
     echo "Hello, ${name}!"
 }
@@ -41,7 +40,6 @@ def call(String name) {
 
 src/com/example/MyClass.groovy:
 -------------------------------
-
 package com.example
 class MyClass {
     static void greet(String name) {
@@ -58,7 +56,6 @@ resources/config/myConfig.json:
 
 How to setup?
 =============
-
 step 1: create a sharedlibrary repo in github and update the common code.
 
 step 2: take the github url
@@ -75,12 +72,9 @@ source code management: git
 project repository: github url
 password: github password
 
-
 --> save
 
-
 step 3: How to access the shared library
-------
 
 --> select pipeline job --> configure --> 
 
@@ -149,12 +143,8 @@ pipeline {
 }
 
 
-
-
-
 step 4:
 =======
-
 IN JENKINS CONFIGRATION WE MUST GIVE SAME SHAREDLIBKKFUNDA AND IN PIPELINE ALSO SAME DNT GIVE DIFFERENT
 
 @Library('SharedlibKKFunda') _
@@ -223,12 +213,9 @@ pipeline {
     }
 }
 
-
-
-=================
+===============================================================================================
 
 IQ] How to import multiple shared libraries?
-
 @Library('my-shared-library') _
 /* Using a version specifier, such as branch, tag, etc */
 @Library('my-shared-lib-2') _
@@ -236,10 +223,5 @@ IQ] How to import multiple shared libraries?
 
 
 
-
 /* Accessing multiple libraries with one statement */
 @Library(['my-shared-library', 'otherlib@abc1234', 'thirdlibName']) _
-
-
-
-
