@@ -1,1 +1,40 @@
 https://blog.kkdevops.com/jenkins-master-slave-architecture-2/
+
+Q1. What is Jenkins Master?
+
+Jenkins Master, now called Controller, manages jobs, schedules builds, manages credentials and communicates with agents.
+
+Q2. What is Jenkins Slave?
+
+A Jenkins Slave, now called Agent, is a machine that executes the tasks assigned by the Controller.
+
+Q3. Why do we use agents?
+
+To distribute workloads, run builds on different operating systems, improve scalability and avoid overloading the Controller.
+
+Q4. Can one Controller have multiple agents?
+
+Yes. One Controller can manage multiple agents.
+
+Q5. What is an executor?
+
+An executor is a slot that allows an agent or controller to execute one task at a time.
+
+Q6. What is a label in Jenkins?
+
+A label identifies an agent. For example, maven, docker, linux or testing.
+
+Q7. What is the difference between agent any and agent none?
+- agent any: Jenkins allocates any eligible available agent.
+- agent none: No global agent is allocated; individual stages must specify their agents.
+Q8. Can agents have different operating systems?
+
+Yes. You can connect Linux, Windows and macOS agents to the same Controller.
+
+Q9. What happens if an agent goes offline?
+
+Jenkins cannot schedule new work on that agent. Running builds may fail or be interrupted depending on the connection failure and pipeline steps.
+
+Q10. Can an agent connect to multiple Jenkins Controllers?
+
+A standard Jenkins agent is normally associated with one Controller. Separate agent configurations are needed for separate controllers.
