@@ -1,18 +1,16 @@
 How to integrate with slack?
-=============================
-
+============================
 step 1: login slack.com
 
 step 2: channels --> chanel --> create channel --> channel name --> next --> public --> create
 
-step 3: 
-
-    KK FUNDA --> Invite pople to kk funda --> copy invite link 
+step 3: KK FUNDA --> Invite pople to kk funda --> copy invite link 
 
    https://join.slack.com/t/kkfunda/shared_invite/zt-2nxl4nw11-LipxXvOotWPmIIPjFgw
 
 
-step 4: KK FUNDA --> tools and settings --> manage apps --> search with "jenkins ci" --> click on "Add to slack" --> select a channel --> Add jenkins ci integration --> 
+step 4: KK FUNDA --> tools and settings --> manage apps --> search with "jenkins ci" --> click on "Add to slack" 
+--> select a channel --> Add jenkins ci integration --> 
 
 https://kkfunda.slack.com/services/B08FJJN9ELX?added=1
 
@@ -24,18 +22,14 @@ step 6: manage jenkins --> configure systems --> slack --> workspace: kkfunda --
 
     default channel: #jio ---> Test connection --> save
 
-step 7: 
-
-select job --> configure --> scroll down to end --> post build actions --> select slack notifications 
+step 7: select job --> configure --> scroll down to end --> post build actions --> select slack notifications 
 
 --> select slack notifications --> advanced --> select options[enter the specific channel-id] --> save 
-
 
 ======================================================================================
 
 Jenkins security
 ================
-
 --> procedure of providing security to the jenkins server called as jenkins security.
 
 IQ] where the jenkins users information will store?
@@ -45,7 +39,6 @@ Ans: /var/lib/jenkins/users/users.xml
 
 For example
 ===========
-
 kkfunda --> devops engineer --> admin
 prasanth --> devops engineer
 mani --> devops engineer
@@ -59,7 +52,7 @@ manage jenkins --> manage users --> create users -->
 
   uname :prasanth
   pwd   :kkfunda
-  conform pwd: kkfunda
+  confirm pwd: kkfunda
   full name: prasanth
   email: abc@gmail.com
 
@@ -67,7 +60,7 @@ NOTE: by default every user has admin access , How to give read access to develo
 
 --> [Install role based authorization startegy  plugin]
 
---> login as a admin	--> manage jenkins --> security --> security --> authentication --> Authorization 
+--> login as a admin --> manage jenkins --> security --> security --> authentication --> Authorization 
 
 --> select Project based matrix Authorization Strategy
 
