@@ -1,6 +1,5 @@
 SCM Polling
 ============
-
 1)Jenkins polls SCM based on a defined schedule
 
 2)If new commits are found, the build is triggered.
@@ -11,10 +10,9 @@ Cons: Frequent polling can use a lot of server resources.
 
 Periodic Builds
 ===============
-
-1)Jenkins builds at specified intervals, regardless of code changes,
+1)Jenkins builds at specified intervals, regardless of code changes.
  
-2)You set a cron-like schedule for builds,Builds occur based on this schedule
+2)You set a cron-like schedule for builds, Builds occur based on this schedule.
 
 Pros: Regular builds, independent of code changes.
 Cons: May build the same code if no new commits exist
@@ -23,7 +21,6 @@ Cons: May build the same code if no new commits exist
 
 GitHub Webhook
 ==============
-
 GitHub notifies Jenkins of code changes immediately.
 
 Pros: Immediate build triggering, reducing lag.
@@ -32,10 +29,10 @@ Cons: Requires proper webhook configuration.
 
 webhook congiguration
 ====================== 
- setup build config -> click -GitHub Webhook
-Go to ->github ->select your repository  nd branch -> on right side click on settings->select webhooks -> payload block  
+setup build config ---> click GitHub Webhook
+Go to ---> github ---> select your repository  and branch ---> on right side click on settings --->select webhook ---> payload block  
 fill the jenkins <url>http://65.1.95.162:8080/github-webhook/
-and select contextpath : json --> click addit
+and select contextpath: json --> click add it
 
 
 Code Coverage
@@ -59,10 +56,8 @@ discard old builds
 create an another job with same configuration of other job
 ==========================================================
 
-
 Jenkins server stop and start issue
 ====================================
-
 old: 52.66.196.163
 
 new: 65.2.171.155
@@ -76,25 +71,22 @@ Plugins in jenkins server
 
 Deploy to container*
 ===================
-
 --> Deploy the our application into the tomcat server 
 
 
 maven integration
 ==================
-
 if you want to create a maven project type then use this plugin.
 
 
 safeRestart
 ===========
-
 systemctl restart jenkins ---> It is in linux server, But we dont have permission to access it , Then how to restart it.
 
 
-restart --->http://65.0.199.60:8080/restart
+restart     ---> http://65.0.199.60:8080/restart
 
-safeRestart -->http://65.0.199.60:8080/safeRestart
+safeRestart ---> http://65.0.199.60:8080/safeRestart
 
 IQ] what is the difference between restart and safeRestart ?
 
@@ -102,25 +94,20 @@ restart: It will stop the running jobs and then restarted
 
 safeRestart: It will wait for complition of all the jobs and restarted
 
-
 NOTE: for safeRestart we have plugin called as a safeRestart, Install and try it
-
 
 
 next Build Number
 =================
+--> After instatlling this plugin we can give our own build number, The next number must be greater than the previous build number only.
 
---> After insatlling this plugin we can give our own build number, The next number must be greater than the previous build number only.
-
-NOTE: in linux server /var/lib/jenkins/jobs/jio-dev/jobs/nextBuildNumber file is available , But some time times we dont have an access to 
+NOTE: in linux server /var/lib/jenkins/jobs/jio-dev/jobs/nextBuildNumber file is available, But some time times we dont have an access to 
 linux server to use this
 
 
 JaCoCo
 ======
-
 By using this plugin we can stop the deployment through code coverage percentage.
-
 
 ssh agent 
 =========
@@ -128,8 +115,7 @@ we will discuss in the pipeline project
 
 Audit Trail ***
 ===========
-
-I will help us to track the jenkins activity like create,delete jobs, etc
+I will help us to track the jenkins activity like create, delete jobs, etc
 
 --> install the plugin
 
@@ -156,11 +142,10 @@ Blue ocean plugin
 =================
 
 Build name and Description setter
-================================
-
+=================================
 step 1: Install plug-in
 
-step 2 : Dash board --> job --> configuration --> Build Environment --> select Set Build Name --> jio-dev-#${BUILD_NUMBER}
+step 2 : Dashboard --> job --> configuration --> Build Environment --> select Set Build Name --> jio-dev-#${BUILD_NUMBER}
 
 
 
@@ -172,11 +157,9 @@ Role based authentication
 =========================
 will discuss in jenkins security
 
-=====================================================================================
 
 Build with parameters
 ======================
-
 Dashboard --> job --> configuration --> General --> select This Project is parametirized --> add parameter --> choice parameter -->
 
    names: BranchNames
