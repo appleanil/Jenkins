@@ -1,6 +1,5 @@
 1. Basic Declartive pipeline syntax
 ===================================
-
 pipeline {
     agent any
 
@@ -16,7 +15,6 @@ pipeline {
 
 2. Apply in Git Check-out Declartive Pipeline syntax
 ====================================================
-
 pipeline {
     agent any
         stages {
@@ -30,7 +28,6 @@ pipeline {
 
 3. Apply in Maven Build Declartive Pipeline syntax
 ==================================================
-
 pipeline {
     agent any 
     tools {
@@ -48,7 +45,6 @@ pipeline {
 
 4. Apply in SonarQube Report Declartive Pipeline syntax
 =======================================================
-
 pipepline {
     agent any
     tools {
@@ -66,7 +62,6 @@ pipepline {
 
 5. Apply in Backup to Nexus Declartive Pipeline syntax
 =======================================================
-
 pipepline {
     agent any
     tools {
@@ -84,7 +79,6 @@ pipepline {
 
 6. Apply in Deploy to Tomcat Declartive Pipeline syntax
 =======================================================
-
 pipepline {
     agent any
     tools {
@@ -107,7 +101,6 @@ pipepline {
 
 7. To add slack notification default function
 =============================================
-
 post {
   success {
 
@@ -131,13 +124,13 @@ post {
 
 8. Add code for when we can approval
 ====================================
-
-yakkdaina paste cheychu for example maven after, maven before ,nexus, sonarqube main imp is to add approval stage is end of previous stage
+yakkdaina paste cheychu for example maven after, maven before, nexus, sonarqube. But main imp is to add approval stage is end of previous stage
 
 stage('Approval') {
             steps {
                 script {
-                    slackSend(channel: env.SLACK_CHANNEL, message: "🟡 *Build waiting for approval* on job `${env.JOB_NAME}` (#${env.BUILD_NUMBER}) by ${env.BUILD_USER_ID}")
+                    slackSend(channel: env.SLACK_CHANNEL, message: "🟡 *Build waiting for approval* on job `${env.JOB_NAME}`
+(#${env.BUILD_NUMBER}) by ${env.BUILD_USER_ID}")
                     timeout(time: 2, unit: 'MINUTES') {
                         input message: 'Approve deployment?', ok: 'Approve ✅'
                     }
@@ -145,67 +138,63 @@ stage('Approval') {
             }
         }
 
-
-
-
-
-
-
-
-
-
+-----------------------------------------------------------------------------------------------------------------
 
 
 pipeline {
     agent any
-    tools
-    {
-      maven "maven-3.9.6"
+
+    // Configure Maven
+    tools {
+        maven "maven-3.9.6"
     }
-     stages
-     {
-        stage('git checkout')
-        {
-          steps
-          {
-             notifyBuild('STARTED')
-             git branch: 'development', url: 'https://github.com/kkdevopsb6/maven-webapplication-project-kkfunda.git'
-          }
-        } //stage  close
-        stage('build')
-        {
-        steps
-        {
-           sh "mvn clean package"
-        }
-        }  //stage close
-        stage('SQ Report')
-        {
-           steps
-           {
-           sh "mvn sonar:sonar"
-           }
-        } //stage ending
-        stage('Uploadinto Nexus')
-        {
-           steps
-           {
-              sh "mvn deploy"
-           }
-        }  //stage ending
 
-        stage('tomcat deploy')
-        {
-        steps {
-                sh """
-            curl -u kk:password \
-            --upload-file /var/lib/jenkins/workspace/jio-Declarative-PL-dev/target/maven-web-application.war \
-            "http://13.201.194.180:8080/manager/text/deploy?path=/maven-web-application&update=true"
-        """
+    stages {
+
+        // Stage 1: Git Checkout
+        stage('Git Checkout') {
+            steps {
+                notifyBuild('STARTED')
+
+                git branch: 'development',
+                    url: 'https://github.com/kkdevopsb6/maven-webapplication-project-kkfunda.git'
             }
-        }  //stage ending
+        }
 
-     }  // stages closing
+        // Stage 2: Build the application
+        stage('Build') {
+            steps {
+                sh "mvn clean package"
+            }
+        }
+
+        // Stage 3: SonarQube Report
+        stage('SQ Report') {
+            steps {
+                sh "mvn sonar:sonar"
+            }
+        }
+
+        // Stage 4: Upload artifact into Nexus
+        stage('Upload into Nexus') {
+            steps {
+                sh "mvn deploy"
+            }
+        }
+
+        // Stage 5: Deploy application to Tomcat
+        stage('Tomcat Deploy') {
+            steps {
+                sh """
+                    curl -u kk:password \
+                    --upload-file /var/lib/jenkins/workspace/jio-Declarative-PL-dev/target/maven-web-application.war \
+                    "http://13.201.194.180:8080/manager/text/deploy?path=/maven-web-application&update=true"
+                """
+            }
+        }
+    }
+}
+
 
 
 
