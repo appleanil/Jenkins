@@ -240,5 +240,7 @@ def notifyBuild(String buildStatus = 'STARTED') {
             colorCode = '#FF0000' // Red
     }
 
-    slackSend(color: colorCode, message: summary)
+// Send notifications
+  slackSend (color: colorCode, message: summary, channel: '#jio-devteam')
+  slackSend (color: colorCode, message: summary, channel: '#jio-devops')
 }
