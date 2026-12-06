@@ -1,5 +1,35 @@
 https://blog.kkdevops.com/jenkins-ci-cd-upstream-downstream-triggers-parallel-execution-shared-libraries/
 
+FreeStyleJob
+============
+1. In trigger section having one option name called "BUILT AFTER OTHER PROJECTS ARE BUILT"
+2. Give the Branch name "Dev".
+3. Please enable the "TRIGGER ONLY IF BUILD IS STABLE" means one job is success then go for next job.
+4. Give same for STG when DEV is success and same as UAT also.
+
+Pipeline
+========
+1. In Pipeline section select Pipeline from SCM or PipelineScript.
+2. If select pipeline fom SCM then keep the code in github branch name DEV, STAG and UAT with Jenkinsfile name for every branch same Jenkinsfile.
+3. At the end of code add these lines first branch is dev
+stage('Trigger swiss-stg') {
+            steps {
+                script {
+                    build job: 'swiss-stg', wait: false
+                }
+            }
+        }
+4. For STAG add code 
+stage('Trigger swiss-UAT') {
+            steps {
+                script {
+                    build job: 'swiss-stg', wait: false
+                }
+            }
+        }
+5. No need to add code in UAT.
+
+
 UPSTREAM AND DOWNSTREAM JOBS
 ============================
 ANTE OKKA JOB RUN INA AFTER NEXT JOB RUN AVVALI FOR EXAMPLE
@@ -102,8 +132,9 @@ pipeline {
 
 
 
-3.PARALLEL JOBS TO REDUCE THE TIME MAVEN AND SONARQUBE OKKATE STAGE LO AND NEXUS AND TOMCAT VERE LO
-====================================================================================================
+PARALLEL JOBS TO REDUCE THE TIME MAVEN AND SONARQUBE OKKATE STAGE LO AND NEXUS AND TOMCAT VERE LO
+=================================================================================================
+1. Install BlueOcean plugin to reduce the time saving.
 
 
 1.PARALLEL JOBS FOR MAVEN AND SONARQUBE PIPELINE FOR JUST ADD PARELLEL FUNCTION parellel()
