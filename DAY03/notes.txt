@@ -119,7 +119,7 @@ I will help us to track the jenkins activity like create, delete jobs, etc
 
 --> install the plugin
 
---> dashboard --> manage jenkins --> system --> audit trail --> manage jenkins and search Audit trail --> add logger --> log file --> log rotation: /var/lib/jenkins/audit-trail.log
+--> dashboard --> manage jenkins --> system --> audit trail --> manage jenkins, System and search Audit trail --> add logger --> log file --> log rotation: /var/lib/jenkins/audit-trail.log
     size in MB: 20
     Log file count: 5
 
