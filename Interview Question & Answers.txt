@@ -166,8 +166,28 @@ I troubleshoot the Maven dependencies, SonarQube configuration, Dockerfile, or r
 After fixing the issue, I rerun the pipeline and verify that all stages are successful."
 
 
+11. How do you integrate static code analysis tools into a Jenkins pipeline? and thresholds
+    How are you integrating SonarQube with the Jenkins server? and thresholds
+
+I integrated SonarQube with Jenkins to perform static code analysis automatically during the CI/CD pipeline.
+
+First, I installed the SonarQube Scanner plugin in Jenkins and configured the SonarQube server under Global System Settings.
+Then I generated an authentication token from SonarQube and stored it securely in Jenkins Credentials.
+
+After that, I added the withSonarQubeEnv and waitForQualityGate steps in the Jenkinsfile.
+
+In my Spring Boot project, Jenkins first checks out the code from GitHub and builds the application using Maven.
+Then it sends the code analysis request to SonarQube.
+
+SonarQube analyzes the source code and generates a quality report. Jenkins checks the Quality Gate result.
+If the Quality Gate passes, the pipeline proceeds to the next stage; otherwise, the pipeline fails.
+
+This integration helps us identify bugs, security vulnerabilities, and code quality issues early in the development process."
+
+and configured coverage thresholds using Jacoco reports. Pipeline fails automatically if code quality does not meet standards.”
 
 
+12. Explain how you can move or copy Jenkins from one server to another?
 
 
 
