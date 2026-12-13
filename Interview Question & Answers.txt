@@ -1,0 +1,212 @@
+1. what are the advantages of jenkins?
+
+"Jenkins has several advantages in the DevOps process. First, it is an open-source automation tool, so we can use it without any licensing cost.
+
+It helps us automate the complete CI/CD process, starting from code checkout, compilation, and testing to building Docker images and deploying applications.
+
+Another major advantage is its plugin support. We can integrate Jenkins with tools like Git, Maven, Docker, SonarQube, and Kubernetes.
+
+It also supports distributed builds using agents, which helps us execute multiple jobs in parallel and reduce build time.
+
+Finally, Jenkins supports Pipeline as Code using Jenkinsfile, which allows us to maintain our CI/CD pipeline in a version-controlled repository.
+
+Overall, Jenkins reduces manual effort, improves build consistency, and speeds up the software delivery process."
+
+
+2. what is mean by CI/CD?
+
+"CI/CD stands for Continuous Integration and Continuous Delivery or Continuous Deployment.
+
+In my understanding, CI/CD is a process used to automate application building, testing, and deployment.
+
+For example, whenever a developer commits code and pushes it to GitHub, Jenkins automatically triggers the pipeline.
+
+First, Jenkins pulls the latest code, builds the application using Maven, performs testing, and checks code quality using SonarQube.
+
+After successful completion, Jenkins builds a Docker image, pushes it to Docker Hub or AWS ECR, and deploys the application to the required environment.
+
+The main advantage of CI/CD is that it reduces manual work, identifies issues early, and helps deliver applications faster and more reliably."
+
+
+3. what are the ways to install jenkins?
+
+"There are multiple ways to install Jenkins depending on the project requirements.
+
+In my practice environment, I have mainly used the Linux and Docker installation methods.
+
+For Linux, we can install Jenkins directly on an Ubuntu or Amazon EC2 instance using the APT package manager.
+
+For Docker, we can pull the official Jenkins image from Docker Hub and run it as a container. We can also attach a Docker volume to /var/jenkins_home
+to maintain Jenkins data even if the container is deleted.
+
+Another method is using the WAR file, where we install Java and start Jenkins using the java -jar jenkins.war command.
+
+We can also install Jenkins on Windows using an MSI installer or deploy it in a Kubernetes cluster.
+
+So, these are the major ways to install Jenkins."
+
+
+4. what is jenkins pipelines and expalin how types in jenkins pipelins?
+
+"Jenkins Pipeline is used to automate the complete CI/CD process.
+
+We can define the pipeline in a Jenkinsfile and store it in our GitHub repository.
+
+There are two types of Jenkins Pipelines: Declarative and Scripted.
+
+Declarative Pipeline follows a predefined structure. It uses the pipeline block, agent, stages, stage, and steps. It is easy to understand and maintain.
+
+Scripted Pipeline is based on Groovy programming language. It provides more flexibility and allows us to use conditions, loops, and exception handling.
+
+In my practice, I mainly use Declarative Pipeline because it is easier to maintain and understand.
+
+For example, in my Spring Boot project, I use Jenkins Pipeline to pull code from GitHub, build the application using Maven,
+perform code quality analysis using SonarQube, build a Docker image, push it to Docker Hub, and deploy the application."
+
+
+5. what are the default environment variables in jenkins?
+
+"Build Trigger in Jenkins is used to automatically start a job or pipeline based on specific events.
+
+There are different types of build triggers available in Jenkins.
+
+For example, Build Periodically executes jobs at a scheduled time, whereas Poll SCM checks the Git repository for new code changes at regular intervals.
+
+We also have GitHub Webhook Trigger. In my practice, whenever a developer pushes code to GitHub, GitHub sends a webhook notification to Jenkins,
+and Jenkins automatically triggers the CI/CD pipeline.
+
+We can also trigger one Jenkins job after another job completes using the Build after other projects are built option.
+
+We can configure these triggers from the Jenkins job configuration page or through the Jenkinsfile, depending on the trigger type.
+
+The main advantage of build triggers is that they reduce manual intervention and automate the CI/CD process."
+
+
+6. what is jenkins agent and how it is differ from master?
+
+"Jenkins follows a Controller-Agent architecture. The Controller, previously called Master,
+is the central server responsible for managing jobs, pipelines, plugins, and scheduling builds.
+
+Agents are separate machines that execute the actual build, testing, and deployment tasks assigned by the Controller.
+
+For example, in my project, I can configure one Jenkins Controller and multiple Agents. One Agent can handle Maven builds,
+another can handle Docker image creation, and another can handle deployment activities.
+
+The Controller communicates with agents through SSH or inbound connections using protocols such as WebSocket or TCP.
+Agents execute the assigned tasks and send logs and build results back to the Controller.
+
+This architecture helps distribute workloads, run builds in parallel, and improve CI/CD pipeline performance."
+
+
+7. What happens when a Jenkins Agent goes offline? What are the best practices and how do you troubleshoot it?
+
+If a Jenkins Agent goes offline, the Controller cannot communicate with that agent or assign new build jobs to it.
+
+Also, if the target node is offline or all the agents on that particular node are busy executing other jobs,
+the triggered job has to wait in the build queue until the node comes online or an agent on that node becomes available to execute the build request.
+
+First, I would check the agent status in Jenkins under Manage Jenkins → Nodes and identify the reason for the disconnection.
+
+Then I would log in to the agent machine and check its availability, CPU, memory, disk space, and network connectivity.
+
+Next, I would check the agent logs to identify whether the issue is related to Java, SSH connectivity, credentials, firewall rules,
+or resource exhaustion.
+
+After identifying the root cause, I would fix the issue and reconnect or restart the agent. Finally, 
+I would verify that the agent is online and execute a test pipeline.
+
+As a best practice, I would configure multiple agents, monitor their health, maintain sufficient resources,
+and configure alerts to identify agent failures early."
+
+
+8.What are the scopes of Jenkins credentials?
+
+"Jenkins mainly provides two credential scopes: Global and System.
+
+Global credentials are accessible to Jenkins jobs and pipelines, so we commonly use them for GitHub, Docker Hub, and deployment activities.
+
+System credentials are used internally by Jenkins for system-level operations, such as connecting agents through SSH.
+They are not directly available to build jobs.
+
+Apart from these, Jenkins also supports folder-level credentials, where we can restrict credentials to a particular folder and its child jobs.
+
+As a best practice, I would follow the principle of least privilege and use separate credentials for different projects and
+environments instead of sharing sensitive credentials unnecessarily."
+
+“I store passwords using Jenkins Credentials Store and use withCredentials block in pipelines so secrets never appear in logs.”
+
+
+9. What is DSL in Jenkins, and how is it used in our project?
+
+"DSL stands for Domain-Specific Language. In Jenkins, DSL is used to automate job and pipeline configurations 
+through code rather than configuring everything manually through the Jenkins dashboard.
+
+There are two commonly discussed concepts: Job DSL and Pipeline DSL.
+
+Job DSL is used to create and configure Jenkins jobs using Groovy scripts, whereas Pipeline DSL is used to define CI/CD workflows through a Jenkinsfile.
+
+In my project, I use Declarative Pipeline DSL in the Jenkinsfile. I define stages such as Git checkout, Maven build, SonarQube analysis,
+Docker image creation, and deployment. This helps us maintain pipeline configurations as code, track changes in Git, and make the CI/CD process repeatable."
+
+
+10. In Jenkins how can you find log files? how it is used in our project?
+
+"In Jenkins, we can find logs in different locations depending on the issue.
+
+The most commonly used location is Console Output. We can access it by opening the Jenkins job, selecting the build number, and clicking Console Output.
+
+We can also check Jenkins System Logs for Controller-level issues. If Jenkins is running on a Linux server, we can use journalctl to check service logs.
+If Jenkins is running inside Docker, we can use the docker logs command.
+
+In my Spring Boot project, I use Jenkins to automate Git checkout, Maven build, SonarQube analysis, Docker image creation, and deployment.
+
+Whenever a pipeline fails, I first check Console Output to identify the failed stage and error message. Based on the error,
+I troubleshoot the Maven dependencies, SonarQube configuration, Dockerfile, or registry authentication.
+
+After fixing the issue, I rerun the pipeline and verify that all stages are successful."
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
