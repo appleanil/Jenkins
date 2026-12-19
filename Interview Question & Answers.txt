@@ -189,7 +189,21 @@ and configured coverage thresholds using Jacoco reports. Pipeline fails automati
 
 12. Explain how you can move or copy Jenkins from one server to another?
 
+would follow a backup and restore approach.
 
+First, I would identify the Jenkins Home directory on the old server. Then I would stop the Jenkins service and take a complete backup 
+of the Jenkins Home directory, which contains jobs, pipelines, plugins, credentials, configurations, and build history.
+
+After taking the backup, I would transfer it to the new server using SCP.
+
+On the new server, I would install a compatible Jenkins version, stop the Jenkins service, and restore the backup into the Jenkins Home directory.
+
+Then I would set the correct ownership and permissions and start Jenkins.
+
+Finally, I would open the Jenkins dashboard and verify that all existing jobs, pipelines, plugins, and credentials are available.
+I would also execute a test pipeline to confirm that everything is working properly.
+
+This approach helps us migrate Jenkins without manually recreating all the jobs and configurations."
 
 
 
